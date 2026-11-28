@@ -1,0 +1,15 @@
+import request from 'supertest';
+import { app } from './app';
+
+describe('API', () => {
+  it('GET /health returns ok', async () => {
+    const res = await request(app).get('/health');
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ok');
+  });
+
+  it('GET / returns a message', async () => {
+    const res = await request(app).get('/');
+    expect(res.body.message).toContain('Hello');
+  });
+});

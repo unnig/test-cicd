@@ -1,0 +1,19 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - npm ci              # install all dependencies
+  build:
+    commands:
+      - npm test            # run tests; fails the pipeline if broken
+      - npm run build       # compile TypeScript → dist/
+      - chmod +x scripts/*.sh
+artifacts:
+  files:
+    - dist/**/*
+    - package.json
+    - package-lock.json
+    - appspec.yml
+    - scripts/**/*
